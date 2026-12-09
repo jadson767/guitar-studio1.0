@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acordes — Treinador de Violão</title>
+    <link rel="stylesheet" href="hhkk.css">
+</head>
+<body>
+    <main class="app">
+        <!-- Nome do treinador e botão para ouvir o violão -->
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">G</div>
+                <div>
+                    <h1>Acordes</h1>
+                    <p>Treinador visual de violão</p>
+                </div>
+            </div>
+            <button id="micButton" class="mic-button" type="button">
+                <span id="micDot" class="mic-dot"></span>
+                <span id="micLabel">Ativar microfone</span>
+            </button>
+        </header>
+
+        <!-- Escolha a música, cole um endereço ou peça para deixar só o violão -->
+        <section class="hero">
+            <div class="media-picker">
+                <!-- Escolher uma música salva no computador -->
+                <label for="mediaFile" class="upload-button">
+                    <span class="upload-icon" aria-hidden="true">+</span>
+                    <span>
+                        <strong>Adicionar música</strong>
+                        <small>Arquivo MP3, WAV, M4A ou vídeo</small>
+                    </span>
+                </label>
+                <input type="file" id="mediaFile" accept="audio/*,video/*" hidden>
+
+                <!-- Abrir uma música usando um endereço da internet -->
+                <div class="url-row">
+                    <input type="url" id="mediaUrl" placeholder="Ou cole a URL de um arquivo de áudio">
+                    <button id="loadUrl" type="button" class="secondary-button">Abrir</button>
+                </div>
+
+                <!-- Tentar remover a voz e deixar o som do violão -->
+                <div class="separation-row">
+                    <button id="isolateGuitar" type="button" class="secondary-button" disabled>
+                        Isolar só o violão
+                    </button>
+                    <small id="separationHelp">A IA separa o violão da música carregada.</small>
+                </div>
+            </div>
+
+            <!-- Ouvinte para conferir a música carregada -->
+            <div class="audio-preview">
+                <div id="emptyPlayer" class="empty-player">
+                    <span class="empty-play">▶</span>
+                    <div>
+                        <strong>Nenhuma música carregada</strong>
+                        <small>Escolha uma faixa para gerar o exercício</small>
+                    </div>
+                </div>
+                <div id="playerArea"></div>
+            </div>
+        </section>
+
+        <!-- Preparar e tocar junto; ajustar a velocidade e ligar o clique de ritmo -->
+        <section class="lesson-toolbar">
+            <button id="analyzeButton" class="primary-button" type="button" disabled>
+                Preparar a música
+            </button>
+            <button id="practiceButton" class="practice-button" type="button" disabled>
+                Tocar junto
+            </button>
+            <div class="tempo-control">
+                <label for="tempoInput">BPM</label>
+                <input id="tempoInput" type="number" min="40" max="220" value="90">
+            </div>
+            <button id="metronomeButton" class="icon-button" type="button" title="Ativar metrônomo">♩</button>
+            <button id="downloadButton" class="icon-button" type="button" title="Baixar sequência">↓</button>
+        </section>
+
+        <div id="status" class="status" role="status">Aguardando música.</div>
+
+        <!-- Instruções da música: qual acorde, quando tocar e como fazer com a mão -->
+        <section id="lesson" class="lesson" aria-live="polite">
+            <div class="lesson-grid">
+                <!-- Mostra a ordem dos acordes, o tempo de cada um e o ritmo da palheta -->
+                <div class="timeline-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="eyebrow">ACOMPANHE A MÚSICA</span>
+                            <h2>O que tocar agora</h2>
+                        </div>
+                        <div class="countdown" id="countdown">--</div>
+                    </div>
+
+                    <div class="hold-status">
+                        <strong id="holdInstruction">Carregue e prepare a música</strong>
+                        <span id="holdTime">Aguarde o início</span>
+                    </div>
+
+                    <!-- Horário para começar, tempo para segurar e hora de trocar -->
+                    <div class="chord-timing" aria-live="polite">
+                        <div class="timing-heading">
+                            <span class="eyebrow">QUANDO TOCAR ESTE ACORDE</span>
+                            <span class="tempo-readout">Batida: <strong id="tempoReadout">90 BPM</strong></span>
+                        </div>
+                        <div class="timing-points">
+                            <div class="timing-point">
+                                <span>COMECE · SOM ENTRA</span>
+                                <strong id="chordStartTime">--</strong>
+                            </div>
+                            <div class="timing-point">
+                                <span>SEGURE POR</span>
+                                <strong id="chordDuration">--</strong>
+                            </div>
+                            <div class="timing-point">
+                                <span>TROQUE · SOM TERMINA</span>
+                                <strong id="chordEndTime">--</strong>
+                            </div>
+                        </div>
+                        <div class="timing-progress" aria-hidden="true"><i id="chordTimingProgress"></i></div>
+                        <p>Horários estimados da análise. Toque no início e segure até o fim do intervalo.</p>
+                    </div>
+
+                    <div class="timeline-help">
+                        <span class="help-step"><b>1</b> Veja o nome do acorde</span>
+                        <span class="help-step"><b>2</b> Toque só as cordas listadas</span>
+                        <span class="help-step"><b>3</b> Mantenha até a barra encher</span>
+                    </div>
+
+                    <!-- Acordes que passam na tela conforme a música toca -->
+                    <div class="chord-timeline" id="chordTimeline">
+                        <div class="timeline-empty">
+                            <span>Prepare a música para ver o que tocar</span>
+                        </div>
+                    </div>
+                    <p class="timeline-legend"><i></i> A barra enche enquanto você mantém o acorde. Quando encher, troque para o próximo.</p>
+
+                    <div class="strumming-row">
+                        <div>
+                            <span class="eyebrow">RITMO SUGERIDO</span>
+                            <strong id="strummingLabel">Comece com batidas para baixo</strong>
+                        </div>
+                        <div id="strummingPattern" class="strumming-pattern">
+                            <span class="beat-down">↓</span>
+                            <span class="beat-down">↓</span>
+                            <span class="beat-up">↑</span>
+                            <span class="beat-down">↓</span>
+                            <span class="beat-up">↑</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desenho do braço, notas para pressionar e resultado da prática -->
+                <aside class="chord-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="eyebrow">ACORDE ATUAL</span>
+                            <h2 id="currentChordName">--</h2>
+                        </div>
+                        <div class="score-ring">
+                            <strong id="score">0</strong>
+                            <span>pts</span>
+                        </div>
+                    </div>
+
+                    <div class="string-guide">
+                        <!-- Desenho das cordas e indicação de onde colocar os dedos -->
+                        <div class="notes-guide-title">
+                            <strong>Segure estas notas</strong>
+                            <span>Veja onde cada dedo vai no braço do violão. O círculo mostra a casa que deve pressionar.</span>
+                        </div>
+                        <div id="fretboard" class="fretboard" aria-label="Desenho do braço do violão"></div>
+                        <p class="fretboard-legend">Na prática, a palheta cruza só as cordas marcadas TOCAR. ↓ desce da 6ª para a 1ª · ↑ sobe. Siga as setas no ritmo.</p>
+                        <!-- Lista escrita para conferir cada corda e cada nota -->
+                        <div class="string-guide-heading">
+                            <span>Corda</span>
+                            <span>Nota / casa</span>
+                            <span>Toque?</span>
+                        </div>
+                        <div id="stringGuide" class="string-guide-rows" aria-label="Instrução por corda"></div>
+                        <p class="guide-footnote">“Corda solta” = toque sem apertar. “Abafar” = não deixe a corda vibrar.</p>
+                    </div>
+
+                    <div class="feedback" id="feedback">
+                        O acorde aparecerá aqui antes de você tocar.
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Mostra o que o microfone está ouvindo e uma dica simples -->
+            <div class="practice-grid">
+                <section class="meter-card">
+                    <span class="eyebrow">CAPTURA DA GUITARRA</span>
+                    <div class="meter-row">
+                        <div>
+                            <strong id="detectedChord">--</strong>
+                            <span>Acorde detectado</span>
+                        </div>
+                        <div>
+                            <strong id="detectedNote">--</strong>
+                            <span>Nota principal</span>
+                        </div>
+                        <div>
+                            <strong id="tuningValue">--</strong>
+                            <span>Afinação</span>
+                        </div>
+                    </div>
+                    <div class="level-track"><div id="levelBar" class="level-bar"></div></div>
+                </section>
+
+                <section class="tips-card">
+                    <span class="eyebrow">DICA DO MOMENTO</span>
+                    <p id="practiceTip">Relaxe o pulso e ataque as cordas indicadas em uma única batida.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lógica de áudio, análise musical e atualização da aula -->
+    <script src="aldio.js"></script>
+</body>
+</html>

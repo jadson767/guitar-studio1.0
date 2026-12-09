@@ -1,0 +1,453 @@
+:root {
+    --bg: #0a0d14;
+    --surface: #111722;
+    --surface-2: #171f2d;
+    --line: #253044;
+    --text: #f4f7fb;
+    --muted: #8d99ad;
+    --cyan: #55d8df;
+    --cyan-strong: #20bdc7;
+    --green: #71d69b;
+    --yellow: #e5be62;
+    --danger: #ef6b75;
+}
+
+/* Cores, letras e aparência geral da página */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 82% 0%, rgba(55, 170, 180, .08), transparent 26rem),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, label:focus-visible {
+    outline: 3px solid rgba(85, 216, 223, .45);
+    outline-offset: 2px;
+}
+
+.app {
+    width: min(1440px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: clamp(18px, 2.4vw, 34px) 0 48px;
+}
+
+/* Topo da página, escolha da música e tocador */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid rgba(85, 216, 223, .55);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1a4b55, #12212a);
+    color: var(--cyan);
+    font-size: 24px;
+    font-weight: 800;
+}
+.brand h1 { margin: 0; font-size: 22px; }
+.brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+
+.mic-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+}
+.mic-button.active { border-color: rgba(113, 214, 155, .6); }
+.mic-dot { width: 9px; height: 9px; border-radius: 50%; background: #667188; }
+.mic-button.active .mic-dot { background: var(--green); box-shadow: 0 0 12px var(--green); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 14px; margin-bottom: 14px; }
+.media-picker, .audio-preview {
+    min-width: 0;
+    min-height: 116px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--surface);
+}
+.media-picker { display: grid; align-content: start; gap: 9px; padding: 12px; }
+.upload-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 58px;
+    padding: 8px 12px;
+    border: 1px dashed #3b4960;
+    border-radius: 9px;
+    cursor: pointer;
+}
+.upload-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border-radius: 8px;
+    background: #1c2b3c;
+    color: var(--cyan);
+    font-size: 23px;
+}
+.upload-button strong, .upload-button small { display: block; }
+.upload-button strong { font-size: 13px; }
+.upload-button small { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.url-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.url-row input {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #0a0d14;
+    color: var(--text);
+}
+.separation-row { display: grid; gap: 5px; }
+.separation-row small { color: var(--muted); font-size: 10px; line-height: 1.4; }
+.separation-row button:disabled { cursor: not-allowed; opacity: .48; }
+.separation-row button.processing { color: var(--yellow); }
+.audio-preview { display: grid; place-items: center; overflow: hidden; }
+.empty-player { display: flex; align-items: center; gap: 12px; padding: 14px; color: var(--muted); font-size: 12px; }
+.empty-play { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: #202a3a; }
+.empty-player strong, .empty-player small { display: block; }
+.empty-player strong { color: #cbd3df; }
+.empty-player small { margin-top: 4px; }
+#playerArea { width: 100%; }
+#playerArea audio, #playerArea video { width: 100%; max-height: 150px; }
+
+/* Botões de preparar e tocar, velocidade, metrônomo e avisos */
+.lesson-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.primary-button, .practice-button, .icon-button, .secondary-button {
+    min-height: 42px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 750;
+}
+.primary-button { background: var(--cyan-strong); color: #071416; }
+.practice-button { background: #203d34; color: #c7ffe6; }
+.primary-button:disabled, .practice-button:disabled { cursor: not-allowed; opacity: .42; }
+.secondary-button { background: #29364a; }
+.icon-button { width: 42px; padding: 0; background: var(--surface); border: 1px solid var(--line); font-size: 16px; }
+.icon-button.active { border-color: var(--cyan); color: var(--cyan); }
+.tempo-control { display: flex; align-items: center; gap: 7px; margin-left: auto; color: var(--muted); font-size: 11px; }
+.tempo-control input {
+    width: 60px;
+    height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    text-align: center;
+}
+.status { min-height: 27px; padding: 6px 2px; color: var(--muted); font-size: 11px; }
+
+/* Tamanho e posição dos cartões da aula */
+.lesson-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: stretch; gap: 14px; }
+.chord-card { grid-column: 1; grid-row: 1; }
+.timeline-card { grid-column: 2; grid-row: 1; }
+.timeline-card, .chord-card, .meter-card, .tips-card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--surface);
+}
+.timeline-card, .chord-card { min-height: 390px; padding: 20px; }
+.card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.eyebrow { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: 1.2px; }
+.card-heading h2 { margin: 5px 0 0; font-size: 19px; }
+.countdown {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--cyan);
+    font-size: 18px;
+    font-weight: 800;
+}
+.hold-status {
+    display: grid;
+    gap: 4px;
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #0a0d14;
+    font-size: 11px;
+}
+.hold-status strong { color: var(--cyan); }
+.hold-status span { color: var(--muted); }
+
+/* Horário de tocar, tempo de segurar e barra que mostra o avanço */
+.chord-timing {
+    margin-top: 9px;
+    padding: 10px 11px 8px;
+    border: 1px solid rgba(85, 216, 223, .24);
+    border-radius: 9px;
+    background: linear-gradient(110deg, rgba(28, 57, 62, .7), #0a0d14 70%);
+}
+.timing-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tempo-readout { color: var(--muted); font-size: 9px; }
+.tempo-readout strong { color: var(--cyan); font-size: 11px; }
+.timing-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
+.timing-point { display: grid; gap: 4px; min-width: 0; padding: 7px; border-radius: 6px; background: rgba(17, 23, 34, .9); }
+.timing-point span { color: var(--muted); font-size: 8px; font-weight: 750; }
+.timing-point strong { color: var(--text); font-size: 13px; }
+.timing-point:first-child strong { color: var(--green); }
+.timing-point:last-child strong { color: var(--yellow); }
+.timing-progress { height: 5px; margin-top: 8px; overflow: hidden; border-radius: 5px; background: var(--line); }
+.timing-progress i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan-strong), var(--green)); transition: width .08s linear; }
+.chord-timing > p { margin: 6px 0 0; color: var(--muted); font-size: 8px; }
+.timeline-help { display: flex; flex-wrap: wrap; gap: 7px 12px; margin: 11px 0 4px; }
+.help-step { display: flex; align-items: center; gap: 5px; color: #c1cad7; font-size: 9px; }
+.help-step b {
+    display: grid;
+    width: 17px;
+    height: 17px;
+    place-items: center;
+    border-radius: 50%;
+    background: #203843;
+    color: var(--cyan);
+    font-size: 9px;
+}
+
+/* Faixa onde os acordes passam enquanto a música toca */
+.chord-timeline {
+    position: relative;
+    height: 218px;
+    overflow: hidden;
+    margin: 10px 0 6px;
+    border: 1px solid #334054;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #151d25, #0b1118);
+}
+.timeline-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; color: var(--muted); font-size: 12px; text-align: center; }
+.timeline-lanes { position: absolute; inset: 0; }
+.timeline-lane {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 16.6667%;
+    border-bottom: 1px solid rgba(90, 110, 125, .27);
+}
+.lane-label { position: absolute; top: 3px; left: 5px; color: #758398; font-size: 8px; }
+.fret-grid {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0, transparent 10%, rgba(93, 112, 128, .18) 10.1%, transparent 10.3%);
+}
+.timeline-marker {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    bottom: 0;
+    left: 64px;
+    width: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 12px rgba(85, 216, 223, .8);
+}
+.timeline-track { position: absolute; inset: 0 auto 0 0; will-change: transform; }
+.chord-block {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-right: 1px solid rgba(85, 216, 223, .25);
+}
+.chord-block.active { border-right: 2px solid var(--cyan); }
+.chord-block.done { border-right-color: rgba(113, 214, 155, .55); }
+.timeline-chord-heading {
+    position: absolute;
+    top: 7px;
+    left: 4px;
+    z-index: 2;
+    display: grid;
+    gap: 2px;
+    max-width: 145px;
+    padding: 5px 7px;
+    border: 1px solid rgba(85, 216, 223, .25);
+    border-radius: 6px;
+    background: rgba(13, 35, 38, .9);
+    color: #d7fbf5;
+}
+.timeline-chord-heading strong { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.timeline-chord-heading small { color: var(--muted); font-size: 8px; }
+.timeline-string {
+    position: absolute;
+    left: 0;
+    display: flex;
+    height: 24px;
+    align-items: center;
+}
+.timeline-string .string-load {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 3px;
+    transform: translateY(-50%);
+    overflow: hidden;
+    background: rgba(8, 15, 17, .7);
+}
+.timeline-string .string-load i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--cyan-strong), var(--green)); }
+.string-note {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    width: 25px;
+    height: 23px;
+    place-items: center;
+    border: 1px solid #dffcff;
+    border-radius: 50%;
+    background: #eefcf9;
+    color: #075548;
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: 0 1px 5px #080a0b;
+}
+.chord-block.active .string-note { background: var(--cyan); }
+.chord-block.done .string-note { background: #b6f0cb; }
+.timeline-string.open .string-note { color: #176745; }
+.timeline-legend { margin: 6px 0 12px; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.timeline-legend i { display: inline-block; width: 18px; height: 5px; margin-right: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--cyan-strong), var(--green)); vertical-align: middle; }
+.strumming-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding-top: 8px; border-top: 1px solid var(--line); }
+.strumming-row strong { display: block; margin-top: 4px; font-size: 11px; }
+.strumming-pattern { display: flex; align-items: center; gap: 4px; }
+.strumming-pattern span { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: 14px; }
+.strumming-pattern span.beat-down { color: var(--cyan); }
+.strumming-pattern span.beat-up { color: var(--yellow); }
+.strumming-pattern span.current-beat { border-color: var(--green); background: rgba(113, 214, 155, .16); color: #ffffff; box-shadow: 0 0 10px rgba(113, 214, 155, .45); transform: scale(1.12); }
+
+/* Braço do violão, notas, cordas e caminho da palheta */
+.score-ring { display: grid; width: 52px; height: 52px; flex: 0 0 52px; place-content: center; border: 2px solid var(--cyan); border-radius: 50%; text-align: center; }
+.score-ring strong { font-size: 16px; }
+.score-ring span { color: var(--muted); font-size: 8px; }
+.string-guide { margin: 14px 0; padding: 12px; border: 1px solid rgba(85, 216, 223, .35); border-radius: 10px; background: #0a0d14; }
+.notes-guide-title { display: grid; gap: 4px; margin: 0 2px 12px; }
+.notes-guide-title strong { color: var(--cyan); font-size: 14px; }
+.notes-guide-title span { color: #cbd5e1; font-size: 10px; line-height: 1.5; }
+.fretboard { max-width: 100%; overflow-x: auto; border: 1px solid #354050; border-radius: 8px; background: linear-gradient(110deg, #121a20, #28241f 50%, #141a20); }
+.fretboard svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.fretboard-neck { fill: url(#neckGradient); stroke: #68523c; stroke-width: 2; }
+.fret-number { fill: #a9b5c3; font-size: 11px; font-weight: 700; text-anchor: middle; }
+.fret-wire { stroke: #a7b2bc; stroke-width: 2; }
+.fret-nut { stroke: #e4d7b6; stroke-width: 7; }
+.guitar-string { stroke: #d3dae0; }
+.guitar-string.string-muted { opacity: .24; }
+.guitar-string.is-playing { stroke: #ffffff; stroke-width: 6px !important; filter: drop-shadow(0 0 5px #55d8df); }
+.fret-string-label { fill: #d8e1ea; font-size: 12px; font-weight: 750; }
+.fret-open { fill: #10191d; stroke: #71d69b; stroke-width: 3; }
+.fret-open-label { fill: #aaf2c4; font-size: 11px; font-weight: 900; text-anchor: middle; }
+.fret-muted { fill: #e5be62; font-size: 16px; font-weight: 900; text-anchor: middle; }
+.fret-note { fill: #55d8df; stroke: #dffffa; stroke-width: 2; }
+.fret-note-label { fill: #06252b; font-size: 10px; font-weight: 900; text-anchor: middle; }
+.fret-target.is-playing { filter: drop-shadow(0 0 7px #ffffff); stroke: #ffffff; stroke-width: 4; }
+.fret-note.is-playing { fill: #aaf2c4; }
+.pick-cursor { pointer-events: none; }
+.pick-halo { fill: rgba(85, 216, 223, .18); stroke: #ffffff; stroke-width: 2; }
+.pick-icon { fill: #f4f7fb; stroke: #18343a; stroke-width: 1.5; }
+.fretboard-legend { margin: 6px 2px 12px; color: #bdc6d4; font-size: 10px; }
+.string-guide-heading, .string-guide-row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 86px; align-items: center; gap: 8px; }
+.string-guide-heading { padding: 0 8px 8px; color: var(--muted); font-size: 9px; font-weight: 800; text-transform: uppercase; }
+.string-guide-rows { display: grid; gap: 5px; }
+.string-guide-row { min-height: 44px; padding: 6px 8px; border-radius: 7px; background: var(--surface); font-size: 11px; }
+.string-guide-row.should-play { border-left: 2px solid var(--green); }
+.string-guide-row.should-mute { border-left: 2px solid #596477; color: var(--muted); opacity: .8; }
+.string-name { display: flex; align-items: center; gap: 5px; color: #dce5ef; font-weight: 750; }
+.string-name b { color: var(--cyan); font-size: 12px; }
+.note-instruction { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 6px; }
+.note-instruction strong { display: grid; min-width: 38px; min-height: 30px; place-items: center; border: 1px solid rgba(85, 216, 223, .4); border-radius: 7px; background: #17333b; color: #9af4ed; font-size: 15px; }
+.note-instruction small { color: #c1cad7; font-size: 10px; }
+.string-action { justify-self: end; padding: 5px 7px; border-radius: 999px; font-size: 9px; font-weight: 850; white-space: nowrap; }
+.play-action { background: rgba(113, 214, 155, .12); color: var(--green); }
+.mute-action { background: rgba(141, 153, 173, .1); color: #bdc6d4; }
+.string-guide .string-load { display: block; width: min(74px, 42%); height: 4px; overflow: hidden; border-radius: 4px; background: var(--line); }
+.string-guide .string-load i { display: block; width: 0; height: 100%; background: var(--green); }
+.guide-footnote { margin: 8px 4px 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+.feedback { min-height: 50px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #0a0d14; color: #cbd5e1; font-size: 11px; line-height: 1.5; }
+.feedback.good { border-color: rgba(113, 214, 155, .4); color: var(--green); }
+.feedback.alert { border-color: rgba(229, 190, 98, .4); color: var(--yellow); }
+
+/* Som que o microfone está ouvindo e dicas para tocar */
+.practice-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, .75fr); gap: 14px; margin-top: 14px; }
+.meter-card, .tips-card { padding: 16px 18px; }
+.meter-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+.meter-row > div { min-width: 0; min-height: 54px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #0a0d14; }
+.meter-row strong { display: block; overflow: hidden; font-size: 18px; text-overflow: ellipsis; }
+.meter-row span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+.level-track { height: 5px; margin-top: 11px; overflow: hidden; border-radius: 5px; background: #283346; }
+.level-bar { width: 0; height: 100%; border-radius: inherit; background: var(--green); }
+.tips-card p { margin: 9px 0 0; color: #bdc6d4; font-size: 11px; line-height: 1.55; }
+
+/* Em tablets e notebooks menores, deixe os cartões em uma coluna */
+@media (max-width: 1100px) {
+    .lesson-grid { grid-template-columns: minmax(0, 1fr); }
+    .chord-card { grid-column: 1; grid-row: 1; }
+    .timeline-card { grid-column: 1; grid-row: 2; }
+}
+
+@media (max-width: 850px) {
+    .hero, .practice-grid { grid-template-columns: minmax(0, 1fr); }
+    .lesson-toolbar { flex-wrap: wrap; }
+    .timeline-card, .chord-card { min-height: 0; }
+    .timeline-card, .chord-card { padding: 18px; }
+    .meter-card, .tips-card { padding: 15px; }
+}
+
+@media (max-width: 520px) {
+    .app { width: calc(100% - 24px); padding: 16px 0 32px; }
+    .topbar { gap: 10px; margin-bottom: 16px; }
+    .brand p { display: none; }
+    #micLabel { font-size: 10px; }
+    .mic-button { min-height: 40px; padding: 8px 10px; }
+    .lesson-toolbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .lesson-toolbar .primary-button, .lesson-toolbar .practice-button { grid-column: span 2; min-width: 0; padding: 0 8px; }
+    .tempo-control { grid-column: span 2; justify-content: flex-start; margin-left: 0; }
+    .tempo-control input { width: 58px; }
+    .lesson-toolbar .icon-button { width: 100%; }
+    .timeline-card, .chord-card { padding: 14px; }
+    .chord-timeline { height: 200px; }
+    .fretboard svg { min-width: 580px; }
+    .timeline-help { display: grid; grid-template-columns: 1fr; }
+    .string-guide { padding: 8px 6px; }
+    .string-guide-heading, .string-guide-row { grid-template-columns: 59px minmax(0, 1fr) 79px; gap: 4px; }
+    .string-guide-row { padding: 5px; font-size: 9px; }
+    .string-action { padding: 5px; font-size: 8px; }
+    .note-instruction { grid-template-columns: 36px 1fr; gap: 5px; }
+    .note-instruction strong { min-width: 34px; min-height: 29px; font-size: 13px; }
+    .timing-point { padding: 6px 5px; }
+    .timing-point span { font-size: 7px; }
+    .timing-point strong { font-size: 12px; }
+    .meter-row { grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+    .meter-row > div { padding: 7px; }
+    .meter-row strong { font-size: 15px; }
+    .strumming-pattern { gap: 2px; }
+    .strumming-pattern span { width: 24px; height: 24px; }
+}
+
+@media (max-width: 360px) {
+    .app { width: calc(100% - 16px); }
+    .timeline-card, .chord-card { padding: 11px; }
+    .string-guide-heading, .string-guide-row { grid-template-columns: 52px minmax(0, 1fr) 70px; gap: 3px; }
+    .string-action { font-size: 7px; }
+    .timing-point { padding: 5px 3px; }
+    .timing-point span { font-size: 6px; }
+    .meter-row { grid-template-columns: 1fr; }
+}
